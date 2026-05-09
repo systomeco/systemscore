@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SystemScore by Systome</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0E0E0E;
+    --ink-2: #3A3A3A;
+    --ink-3: #717171;
+    --ink-4: #B0B0B0;
+    --paper: #F8F6F2;
+    --paper-2: #F0EDE7;
+    --paper-3: #E5E1D9;
+    --gold: #C8A96E;
+    --gold-light: #E8D9BC;
+    --gold-dark: #8C6F3F;
+    --red-cost: #9B3030;
+    --red-cost-bg: #FCF0F0;
+    --green-val: #2A6040;
+    --green-val-bg: #EEF7F2;
+    --radius: 4px;
+    --radius-lg: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 0 24px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* HEADER */
+  .site-header {
+    padding: 32px 0 24px;
+    border-bottom: 1px solid var(--paper-3);
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .logo-mark {
+    width: 24px; height: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5px;
+  }
+
+  .logo-mark span {
+    background: var(--ink);
+    border-radius: 1.5px;
+    display: block;
+  }
+
+  .logo-mark span:nth-child(2),
+  .logo-mark span:nth-child(3) { opacity: 0.35; }
+
+  .logo-name {
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .logo-divider {
+    width: 1px; height: 14px;
+    background: var(--paper-3);
+    margin: 0 2px;
+  }
+
+  .logo-sub {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--ink-3);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* PROGRESS */
+  .progress-shell {
+    height: 1.5px;
+    background: var(--paper-3);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--gold);
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* STEPS */
+  .step {
+    display: none;
+    padding: 52px 0 60px;
+    flex: 1;
+    animation: fadeUp 0.35s ease both;
+  }
+
+  .step.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .step-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+
+  .step-title em {
+    font-style: italic;
+    color: var(--ink-2);
+  }
+
+  .step-hint {
+    font-size: 13.5px;
+    color: var(--ink-3);
+    line-height: 1.6;
+    margin-bottom: 36px;
+    font-weight: 300;
+    max-width: 480px;
+  }
+
+  .step-hint strong {
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+
+  /* INPUTS */
+  .field-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    font-weight: 500;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .text-input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid var(--paper-3);
+    border-radius: var(--radius);
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--ink);
+    background: #fff;
+    outline: none;
+    transition: border-color 0.2s;
+    margin-bottom: 16px;
+  }
+
+  .text-input:focus { border-color: var(--gold); }
+  .text-input::placeholder { color: var(--ink-4); }
+
+  textarea.text-input { resize: none; height: 100px; line-height: 1.5; }
+
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  /* OPTIONS */
+  .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 36px; }
+
+  .opt {
+    padding: 16px 20px;
+    border: 1px solid var(--paper-3);
+    border-radius: var(--radius);
+    cursor: pointer;
+    background: #fff;
+    transition: all 0.18s ease;
+    position: relative;
+  }
+
+  .opt:hover {
+    border-color: var(--gold-light);
+    background: #FDFCFA;
+  }
+
+  .opt.sel {
+    border-color: var(--gold);
+    background: #FDFAF5;
+  }
+
+  .opt-check {
+    position: absolute;
+    top: 50%;
+    right: 18px;
+    transform: translateY(-50%);
+    width: 16px; height: 16px;
+    border: 1px solid var(--paper-3);
+    border-radius: 50%;
+    transition: all 0.18s;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .opt.sel .opt-check {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .opt.sel .opt-check::after {
+    content: '';
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: #fff;
+  }
+
+  .opt-main {
+    font-size: 14.5px;
+    font-weight: 400;
+    color: var(--ink);
+    padding-right: 30px;
+    line-height: 1.4;
+  }
+
+  .opt-sub {
+    font-size: 12.5px;
+    color: var(--ink-3);
+    font-weight: 300;
+    margin-top: 3px;
+    padding-right: 30px;
+  }
+
+  /* GRID OPTIONS */
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 36px;
+  }
+
+  .opt-grid {
+    padding: 18px 16px;
+    border: 1px solid var(--paper-3);
+    border-radius: var(--radius);
+    cursor: pointer;
+    background: #fff;
+    transition: all 0.18s ease;
+    text-align: center;
+  }
+
+  .opt-grid:hover { border-color: var(--gold-light); background: #FDFCFA; }
+  .opt-grid.sel { border-color: var(--gold); background: #FDFAF5; }
+
+  .opt-grid-main { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 3px; }
+  .opt-grid-sub { font-size: 12px; color: var(--ink-3); font-weight: 300; }
+
+  /* SLIDER */
+  .slider-wrap { margin-bottom: 36px; }
+
+  .slider-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 16px;
+  }
+
+  .slider-val-display {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  .slider-val-unit {
+    font-size: 15px;
+    color: var(--ink-3);
+    font-weight: 300;
+    margin-left: 6px;
+  }
+
+  .slider-sub { font-size: 12px; color: var(--ink-3); font-weight: 300; }
+
+  input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 1.5px;
+    background: var(--paper-3);
+    outline: none;
+    cursor: pointer;
+  }
+
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 3px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--ink);
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+
+  input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+
+  .slider-ticks {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--ink-4);
+    font-weight: 300;
+  }
+
+  /* BUTTONS */
+  .nav-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .btn-primary {
+    padding: 14px 32px;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'Outfit', sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-primary:hover { background: var(--ink-2); }
+  .btn-primary:active { transform: scale(0.98); }
+
+  .btn-ghost {
+    padding: 14px 20px;
+    background: transparent;
+    color: var(--ink-3);
+    border: 1px solid var(--paper-3);
+    border-radius: var(--radius);
+    font-family: 'Outfit', sans-serif;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn-ghost:hover { border-color: var(--paper-3); background: var(--paper-2); }
+
+  /* LOADING */
+  .loading-wrap {
+    padding: 80px 0;
+    text-align: center;
+  }
+
+  .loading-icon {
+    width: 40px; height: 40px;
+    border: 1.5px solid var(--paper-3);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+    margin: 0 auto 28px;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .loading-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .loading-sub { font-size: 13px; color: var(--ink-3); font-weight: 300; margin-bottom: 36px; }
+
+  .loading-steps { display: flex; flex-direction: column; gap: 10px; text-align: left; max-width: 300px; margin: 0 auto; }
+
+  .loading-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--ink-4);
+    font-weight: 300;
+    opacity: 0;
+    transition: opacity 0.5s ease, color 0.5s ease;
+  }
+
+  .loading-step.on { opacity: 1; color: var(--ink-3); }
+  .loading-step.done { color: var(--green-val); }
+
+  .loading-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--paper-3);
+    flex-shrink: 0;
+    transition: background 0.3s;
+  }
+
+  .loading-step.on .loading-dot { background: var(--gold); }
+  .loading-step.done .loading-dot { background: var(--green-val); }
+
+  /* REPORT */
+  .report { padding: 40px 0 80px; }
+
+  .report-score-block {
+    padding: 40px 0 32px;
+    border-bottom: 1px solid var(--paper-3);
+    margin-bottom: 40px;
+  }
+
+  .report-for {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+
+  .score-main {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+
+  .score-big {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 88px;
+    font-weight: 300;
+    line-height: 0.85;
+    color: var(--ink);
+    letter-spacing: -0.03em;
+  }
+
+  .score-right { padding-bottom: 10px; }
+
+  .score-label-pill {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .score-industry { font-size: 13px; color: var(--ink-3); font-weight: 300; }
+
+  .score-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--ink-2);
+    margin-top: 12px;
+  }
+
+  /* DIAGNOSIS */
+  .diagnosis-box {
+    padding: 20px 22px;
+    border-left: 2px solid var(--gold);
+    background: #FDFAF5;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    margin-bottom: 40px;
+  }
+
+  .diagnosis-box p {
+    font-size: 14.5px;
+    color: var(--ink-2);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* METRICS */
+  .section-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-4);
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+
+  .metrics-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 40px; }
+
+  .metric-card {
+    padding: 18px 16px;
+    background: #fff;
+    border: 1px solid var(--paper-3);
+    border-radius: var(--radius);
+  }
+
+  .metric-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+    line-height: 1;
+  }
+
+  .metric-lbl {
+    font-size: 11.5px;
+    color: var(--ink-3);
+    font-weight: 300;
+    line-height: 1.35;
+  }
+
+  /* LAYER BARS */
+  .layers { margin-bottom: 40px; }
+
+  .layer-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+
+  .layer-name { font-size: 12.5px; font-weight: 400; color: var(--ink); width: 120px; flex-shrink: 0; }
+  .layer-sub { font-size: 11px; color: var(--ink-4); font-weight: 300; }
+
+  .layer-track {
+    flex: 1;
+    height: 3px;
+    background: var(--paper-3);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .layer-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 3px;
+    transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .layer-score { font-size: 13px; font-weight: 500; color: var(--ink); width: 28px; text-align: right; }
+
+  .layer-na { font-size: 11px; color: var(--ink-4); width: 28px; text-align: right; font-style: italic; }
+
+  /* LEAKS */
+  .leaks { margin-bottom: 40px; }
+
+  .leak-card {
+    padding: 20px 20px 20px 20px;
+    border: 1px solid var(--paper-3);
+    border-radius: var(--radius);
+    background: #fff;
+    margin-bottom: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .leak-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--red-cost);
+    opacity: 0.6;
+  }
+
+  .leak-num {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-4);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  .leak-title { font-size: 14.5px; font-weight: 500; color: var(--ink); margin-bottom: 6px; }
+  .leak-desc { font-size: 13px; color: var(--ink-3); font-weight: 300; line-height: 1.55; margin-bottom: 10px; }
+
+  .leak-cost {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--red-cost);
+    background: var(--red-cost-bg);
+    padding: 3px 12px;
+    border-radius: 20px;
+  }
+
+  /* RECOMMENDATIONS */
+  .recs { margin-bottom: 40px; }
+
+  .rec-card {
+    border: 1px solid var(--paper-3);
+    border-radius: var(--radius);
+    background: #fff;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .rec-card.top {
+    border-color: var(--gold);
+    border-width: 1.5px;
+  }
+
+  .rec-top-banner {
+    background: var(--ink);
+    padding: 7px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .rec-top-label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  .rec-top-why { font-size: 11px; color: rgba(255,255,255,0.5); font-weight: 300; }
+
+  .rec-body { padding: 20px 20px 18px; }
+
+  .rec-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .rec-title { font-size: 15px; font-weight: 500; color: var(--ink); line-height: 1.3; }
+
+  .rec-value {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--green-val);
+    background: var(--green-val-bg);
+    padding: 3px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .rec-desc { font-size: 13px; color: var(--ink-3); font-weight: 300; line-height: 1.6; margin-bottom: 12px; }
+
+  .rec-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .rec-tag {
+    font-size: 10.5px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--paper-3);
+    color: var(--ink-3);
+    font-weight: 300;
+    letter-spacing: 0.04em;
+  }
+
+  /* 90 DAYS */
+  .ninety-box {
+    padding: 28px 24px;
+    background: var(--ink);
+    border-radius: var(--radius-lg);
+    margin-bottom: 40px;
+  }
+
+  .ninety-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  .ninety-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--paper);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+
+  .ninety-text {
+    font-size: 13.5px;
+    color: rgba(240,237,231,0.65);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* CTA */
+  .cta-block {
+    padding: 36px 32px;
+    border: 1px solid var(--paper-3);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    background: #fff;
+  }
+
+  .cta-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.25;
+  }
+
+  .cta-sub {
+    font-size: 13.5px;
+    color: var(--ink-3);
+    font-weight: 300;
+    margin-bottom: 24px;
+    max-width: 380px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 36px;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+
+  .cta-btn:hover { background: var(--ink-2); }
+
+  .cta-note { margin-top: 14px; font-size: 12px; color: var(--ink-4); font-weight: 300; }
+
+  .section-divider { height: 1px; background: var(--paper-3); margin: 32px 0; }
+
+  @media (max-width: 480px) {
+    .step-title { font-size: 27px; }
+    .metrics-grid { grid-template-columns: 1fr 1fr; }
+    .field-row { grid-template-columns: 1fr; }
+    .score-big { font-size: 68px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="site-header">
+    <div class="logo">
+      <div class="logo-mark">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <span class="logo-name">Systome</span>
+      <div class="logo-divider"></div>
+      <span class="logo-sub">SystemScore</span>
+    </div>
+    <div style="font-size:12px; color:var(--ink-4); font-weight:300;">Free audit</div>
+  </header>
+
+  <div class="progress-shell" id="progress-shell" style="display:none;">
+    <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+  </div>
+
+  <!-- STEP 0: Intro + basics -->
+  <div class="step active" id="step-0">
+    <div class="step-eyebrow">Free operational audit</div>
+    <div class="step-title">Find out what your business is <em>silently costing you</em></div>
+    <div class="step-hint">10 honest questions. A personalized score. Real numbers showing what operational gaps are costing your business every single month.</div>
+
+    <label class="field-label">Business name</label>
+    <input class="text-input" type="text" id="q-name" placeholder="e.g. Emeka's Logistics Co." />
+
+    <label class="field-label">What industry are you in?</label>
+    <input class="text-input" type="text" id="q-industry" placeholder="e.g. Fashion, Logistics, Real Estate, Food & Bev…" />
+
+    <label class="field-label" style="margin-bottom:12px;">How big is your team right now?</label>
+    <div class="options-grid" id="grid-size">
+      <div class="opt-grid" data-val="1-5" onclick="pickGrid(this,'size')">
+        <div class="opt-grid-main">Just me / 1–5</div>
+        <div class="opt-grid-sub">Founder-led</div>
+      </div>
+      <div class="opt-grid" data-val="6-20" onclick="pickGrid(this,'size')">
+        <div class="opt-grid-main">6–20 people</div>
+        <div class="opt-grid-sub">Growing team</div>
+      </div>
+      <div class="opt-grid" data-val="21-50" onclick="pickGrid(this,'size')">
+        <div class="opt-grid-main">21–50 people</div>
+        <div class="opt-grid-sub">Scaling SME</div>
+      </div>
+      <div class="opt-grid" data-val="50+" onclick="pickGrid(this,'size')">
+        <div class="opt-grid-main">50+ people</div>
+        <div class="opt-grid-sub">Mid-size</div>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn-primary" onclick="go(0)">Start the audit &rarr;</button>
+    </div>
+  </div>
+
+  <!-- STEP 1: Onboarding -->
+  <div class="step" id="step-1">
+    <div class="step-eyebrow">Question 1 of 9</div>
+    <div class="step-title">When you get a new client, what actually happens?</div>
+    <div class="step-hint">Be honest. Most businesses are more chaotic here than they admit — and it's costing them first impressions <strong>every single time.</strong></div>
+    <div class="options" id="opts-onboard">
+      <div class="opt" data-val="0" onclick="pickOpt(this,'onboard')">
+        <div class="opt-check"></div>
+        <div class="opt-main">We figure it out on the spot — WhatsApp, calls, whatever works</div>
+        <div class="opt-sub">No consistent process exists</div>
+      </div>
+      <div class="opt" data-val="1" onclick="pickOpt(this,'onboard')">
+        <div class="opt-check"></div>
+        <div class="opt-main">There's a rough checklist but someone still has to manually push it</div>
+      </div>
+      <div class="opt" data-val="2" onclick="pickOpt(this,'onboard')">
+        <div class="opt-check"></div>
+        <div class="opt-main">We have a documented process — but it relies on someone remembering to run it</div>
+      </div>
+      <div class="opt" data-val="3" onclick="pickOpt(this,'onboard')">
+        <div class="opt-check"></div>
+        <div class="opt-main">Contracts, welcome emails, and next steps go out automatically when a client signs</div>
+        <div class="opt-sub">No human needed to kick it off</div>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="btn-ghost" onclick="back(1)">Back</button>
+      <button class="btn-primary" onclick="go(1)">Continue &rarr;</button>
+    </div>
+  </div>
+
+  <!-- STEP 2: Repetitive hours -->
+  <div class="step" id="step-2">
+    <div class="step-eyebrow">Question 2 of 9</div>
+    <div class="step-title">How many hours a week go into <em>work that just keeps repeating?</em></div>
+    <div class="step-hint">Sending the same follow-up messages. Manually updating records. Copying data between apps. This is where most businesses bleed money invisibly.</div>
+    <div class="slider-wrap">
+      <div class="slider-header">
+        <div>
+          <span class="slider-val-display" id="slider-display">10</span>
+          <span class="slider-val-unit">hrs / week</span>
+        </div>
+        <div class="slider-sub" id="slider-cost-preview"></div>
+      </div>
+      <input type="range" min="0" max="40" step="1" value="10" id="q-hours" oninput="updateHours()" />
+      <div class="slider-ticks"><span>0 hrs</span><span>10</span><span>20</span><span>30</span><span>40+</span></div>
+    </div>
+    <div class="nav-row">
+      <button class="btn-ghost" onclick="back(2)">Back</button>
+      <button class="btn-primary" onclick="go(2)">Continue &rarr;</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: Founder dependency -->
+  <div class="step" id="step-3">
+    <div class="step-eyebrow">Question 3 of 9</div>
+    <div class="step-title">If you disappeared for 3 days, what happens?</div>
+    <div class="step-hint">This is the real test of whether you own a business — or the business owns you.</div>
+    <div class="options" id="opts-offline">
+      <div class="opt" data-val="0" onclick="pickOpt(this,'offline')">
+        <div class="opt-check"></div>
+        <div class="opt-main">Everything stops. I am the system.</div>
+        <div class="opt-sub">Orders, decisions, communication — all waits for me</div>
+      </div>
+      <div class="opt" data-val="1" onclick="pickOpt(this,'offline')">
+        <div class="opt-check"></div>
+        <div class="opt-main">The team manages, but quality drops noticeably</div>
+        <div class="opt-sub">Things get missed or done wrong</div>
+      </div>
+      <div class="opt" data-val="2" onclick="pickOpt(this,'offline')">
+        <div class="opt-check"></div>
+        <div class="opt-main">Slows down but nothing critical breaks</div>
+      </div>
+      <div class="opt" data-val="3" onclick="pickOpt(this,'offline')">
+        <div class="opt-check"></div>
+        <div class="opt-main">Business runs fine without me for several days</div>
+        <div class="opt-sub">Documented processes and clear ownership</div>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="btn-ghost" onclick="back(3)">Back</button>
+      <button class="btn-primary" onclick="go(3)">Continue &rarr;</button>
+    </div>
+  </div>
+
+  <!-- STEP 4: Tools -->
+  <div class="step" id="step-4">
+    <div class="step-eyebrow">Question 4 of 9</div>
+    <div class="step-title">Where does work actually live in your business?</div>
+    <div class="step-hint">If the answer is "in people's heads and WhatsApp chats," you are one resignation away from serious damage.</div>
+    <div class="options" id="opts-tools">
+      <div class="opt" data-val="0" onclick="pickOpt(this,'tools')">
+        <div class="opt-check"></div>
+        <div class="opt-main">WhatsApp, DMs, and phone calls</div>
+        <div class="opt-sub">No central record</div>
+      </div>
+      <div class="opt" data-val="1" onclick="pickOpt(this,'tools')">
+        <div class="opt-check"></div>
+        <div class="opt-main">Google Sheets or Excel — maintained manually</div>
+        <div class="opt-sub">Often outdated</div>
+      </div>
+      <div class="opt" data-val="2" onclick="pickOpt(this,'tools')">
+        <div class="opt-check"></div>
+        <div class="opt-main">A project management tool (Notion, Trello, Asana, etc.)</div>
+        <div class="opt-sub">Better, but still a lot of manual updating</div>
+      </div>
+      <div class="opt" data-val="3" onclick="pickOpt(this,'tools')">
+        <div class="opt-check"></div>
+        <div class="opt-main">A connected system — CRM, PM tool, and automations working together</div>
+        <div class="opt-sub">Data flows without human input</div>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="btn-ghost" onclick="back(4)">Back</button>
+      <button class="btn-primary" onclick="go(4)">Continue &rarr;</button>
+    </div>
+  </div>
+
+  <!-- STEP 5: Follow-up -->
+  <div class="step" id="step-5">
+    <div class="step-eyebrow">Question 5 of 9</div>
+    <div class="step-title">How do you follow up with leads who don't buy immediately?</div>
+    <div class="step-hint"><strong>30 to 50% of potential revenue</strong> disappears here in most businesses — not because the leads were bad, but because no one followed up consistently.</div>
+    <div class="options" id="opts-followup">
+      <div class="opt" data-val="0" onclick="pickOpt(this,'followup')">
+        <div class="opt-check"></div>
+        <div class="opt-main">Honestly? We don't — or only when I remember</div>
+      </div>
+      <div class="opt" data-val="1" onclick="pickOpt(this,'followup')">
+        <div class="opt-check"></div>
+        <div class="opt-main">We have reminders but someone still has to send messages manually</div>
+      </div>
+      <div class="opt" data-val="2" onclick="pickOpt(this,'followup')">
+        <div class="opt-check"></div>
+        <div class="opt-main">Some follow-up sequences are automated, not all</div>
+      </div>
+      <div class="opt" data-val="3" onclick="pickOpt(this,'followup')">
+        <div class="opt-check"></div>
+        <div class="opt-main">Fully automated — every lead gets touched on a set schedule without us lifting a finger</div>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="btn-ghost" onclick="back(5)">Back</button>
+      <button class="btn-primary" onclick="go(5)">Continue &rarr;</button>
+    </div>
+  </div>
+
+  <!-- STEP 6: Revenue -->
+  <div class="step" id="step-6">
+    <div class="step-eyebrow">Question 6 of 9</div>
+    <div class="step-title">What's your approximate monthly revenue?</div>
+    <div class="step-hint">This is what turns your score into actual naira figures — so you can see the real cost of where you are today.</div>
+    <div class="options-grid" id="grid-revenue">
+      <div class="opt-grid" data-val="500000" onclick="pickGrid(this,'revenue')">
+        <div class="opt-grid-main">Under &#8358;500K</div>
+        <div class="opt-grid-sub">per month</div>
+      </div>
+      <div class="opt-grid" data-val="1500000" onclick="pickGrid(this,'revenue')">
+        <div class="opt-grid-main">&#8358;500K – &#8358;2M</div>
+        <div class="opt-grid-sub">per month</div>
+      </div>
+      <div class="opt-grid" data-val="5000000" onclick="pickGrid(this,'revenue')">
+        <div class="opt-grid-main">&#8358;2M – &#8358;10M</div>
+        <div class="opt-grid-sub">per month</div>
+      </div>
+      <div class="opt-grid" data-val="20000000" onclick="pickGrid(this,'revenue')">
+        <div class="opt-grid-main">&#8358;10M+</div>
+        <div class="opt-grid-sub">per month</div>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="btn-ghost" onclick="back(6)">Back</button>
+      <button class="btn-primary" onclick="go(6)">Continue &rarr;</button>
+    </div>
+  </div>
+
+  <!-- STEP 7: SOPs -->
+  <div class="step" id="step-7">
+    <div class="step-eyebrow">Question 7 of 9</div>
+    <div class="step-title">Are your processes written down anywhere?</div>
+    <div class="step-hint">SOPs — standard operating procedures — are the difference between a business that scales and one that depends entirely on the founder to hold it together.</div>
+    <div class="options" id="opts-sop">
+      <div class="opt" data-val="0" onclick="pickOpt(this,'sop')">
+        <div class="opt-check"></div>
+        <div class="opt-main">No — everything lives in people's heads</div>
+      </div>
+      <div class="opt" data-val="1" onclick="pickOpt(this,'sop')">
+        <div class="opt-check"></div>
+        <div class="opt-main">A few scattered notes exist — mostly outdated</div>
+      </div>
+      <div class="opt" data-val="2" onclick="pickOpt(this,'sop')">
+        <div class="opt-check"></div>
+        <div class="opt-main">Key processes are documented and followed most of the time</div>
+      </div>
+      <div class="opt" data-val="3" onclick="pickOpt(this,'sop')">
+        <div class="opt-check"></div>
+        <div class="opt-main">Most operations are fully documented, clear, and kept current</div>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="btn-ghost" onclick="back(7)">Back</button>
+      <button class="btn-primary" onclick="go(7)">Continue &rarr;</button>
+    </div>
+  </div>
+
+  <!-- STEP 8: Response time -->
+  <div class="step" id="step-8">
+    <div class="step-eyebrow">Question 8 of 9</div>
+    <div class="step-title">How fast do you typically respond to a new enquiry?</div>
+    <div class="step-hint">Responding within <strong>5 minutes</strong> increases conversion by up to 9x. Every hour of delay, you lose ground to whoever responds first.</div>
+    <div class="options" id="opts-response">
+      <div class="opt" data-val="0" onclick="pickOpt(this,'response')">
+        <div class="opt-check"></div>
+        <div class="opt-main">Hours — sometimes a day or more</div>
+      </div>
+      <div class="opt" data-val="1" onclick="pickOpt(this,'response')">
+        <div class="opt-check"></div>
+        <div class="opt-main">Usually same day — depends on who's free</div>
+      </div>
+      <div class="opt" data-val="2" onclick="pickOpt(this,'response')">
+        <div class="opt-check"></div>
+        <div class="opt-main">Within an hour most of the time</div>
+      </div>
+      <div class="opt" data-val="3" onclick="pickOpt(this,'response')">
+        <div class="opt-check"></div>
+        <div class="opt-main">Within minutes — an automated message responds first, then a human follows up</div>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="btn-ghost" onclick="back(8)">Back</button>
+      <button class="btn-primary" onclick="go(8)">Continue &rarr;</button>
+    </div>
+  </div>
+
+  <!-- STEP 9: Pain -->
+  <div class="step" id="step-9">
+    <div class="step-eyebrow">Final question</div>
+    <div class="step-title">What's the one thing that frustrates you most about how your business runs?</div>
+    <div class="step-hint">Be specific. The more honest you are here, the more useful your report becomes.</div>
+    <textarea class="text-input" id="q-pain" placeholder="e.g. I spend half my week chasing clients for payments and approvals instead of doing actual work…"></textarea>
+    <div class="nav-row">
+      <button class="btn-ghost" onclick="back(9)">Back</button>
+      <button class="btn-primary" onclick="generate()">Generate my SystemScore &rarr;</button>
+    </div>
+  </div>
+
+  <!-- LOADING -->
+  <div class="step" id="step-loading">
+    <div class="loading-wrap">
+      <div class="loading-icon"></div>
+      <div class="loading-title">Building your report</div>
+      <div class="loading-sub">Personalized to your business and inputs</div>
+      <div class="loading-steps">
+        <div class="loading-step" id="ls0"><div class="loading-dot"></div>Calculating your SystemScore</div>
+        <div class="loading-step" id="ls1"><div class="loading-dot"></div>Estimating your monthly cost of inefficiency</div>
+        <div class="loading-step" id="ls2"><div class="loading-dot"></div>Identifying your top operational leaks</div>
+        <div class="loading-step" id="ls3"><div class="loading-dot"></div>Ranking your recommendations</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REPORT -->
+  <div class="step" id="step-report">
+    <div class="report" id="report-mount"></div>
+  </div>
+
+</div>
+
+<script>
+  const A = {};
+
+  function pickOpt(el, key) {
+    const parent = el.closest('.options') || el.closest('[id^=opts-]');
+    el.closest('.options').querySelectorAll('.opt').forEach(o => o.classList.remove('sel'));
+    el.classList.add('sel');
+    A[key] = parseInt(el.dataset.val);
+  }
+
+  function pickGrid(el, key) {
+    const grid = el.closest('.options-grid');
+    grid.querySelectorAll('.opt-grid').forEach(o => o.classList.remove('sel'));
+    el.classList.add('sel');
+    A[key] = el.dataset.val;
+  }
+
+  function updateHours() {
+    const v = parseInt(document.getElementById('q-hours').value);
+    document.getElementById('slider-display').textContent = v;
+    A['hours'] = v;
+    const rev = parseInt(A['revenue'] || 1500000);
+    const rate = Math.round(rev / 160);
+    const weekly = v * rate;
+    const preview = document.getElementById('slider-cost-preview');
+    if (weekly > 0) {
+      preview.textContent = '≈ ' + fmtN(weekly) + ' / week in labour cost';
+    } else {
+      preview.textContent = '';
+    }
+  }
+
+  function showStep(id) {
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    const el = typeof id === 'number' ? document.getElementById('step-' + id) : document.getElementById('step-' + id);
+    if (el) el.classList.add('active');
+    const shell = document.getElementById('progress-shell');
+    const fill = document.getElementById('progress-fill');
+    if (typeof id === 'number' && id > 0 && id < 10) {
+      shell.style.display = 'block';
+      fill.style.width = Math.round((id / 9) * 100) + '%';
+    } else {
+      shell.style.display = 'none';
+    }
+    window.scrollTo(0, 0);
+  }
+
+  const GUARDS = {
+    0: () => {
+      const n = document.getElementById('q-name').value.trim();
+      const i = document.getElementById('q-industry').value.trim();
+      if (!n) { alert('Please enter your business name.'); return false; }
+      if (!i) { alert('Please enter your industry.'); return false; }
+      if (!A['size']) { alert('Please select your team size.'); return false; }
+      A['name'] = n; A['industry'] = i;
+      return true;
+    },
+    1: () => { if (A['onboard'] === undefined) { alert('Please select an option.'); return false; } return true; },
+    2: () => { A['hours'] = parseInt(document.getElementById('q-hours').value); return true; },
+    3: () => { if (A['offline'] === undefined) { alert('Please select an option.'); return false; } return true; },
+    4: () => { if (A['tools'] === undefined) { alert('Please select an option.'); return false; } return true; },
+    5: () => { if (A['followup'] === undefined) { alert('Please select an option.'); return false; } return true; },
+    6: () => { if (!A['revenue']) { alert('Please select your revenue range.'); return false; } return true; },
+    7: () => { if (A['sop'] === undefined) { alert('Please select an option.'); return false; } return true; },
+    8: () => { if (A['response'] === undefined) { alert('Please select an option.'); return false; } return true; },
+  };
+
+  function go(from) {
+    if (GUARDS[from] && !GUARDS[from]()) return;
+    if (from === 9) { generate(); return; }
+    showStep(from + 1);
+  }
+
+  function back(from) { if (from > 0) showStep(from - 1); }
+
+  function calcScores() {
+    const ob = A['onboard'] || 0;
+    const of = A['offline'] || 0;
+    const sp = A['sop'] || 0;
+    const tl = A['tools'] || 0;
+    const fu = A['followup'] || 0;
+    const rs = A['response'] || 0;
+
+    // Systemization is the foundation
+    const sys = Math.round(((ob + of + sp) / 9) * 100);
+
+    // Automation only scores if systemization >= 33 (at least partial)
+    let aut = 0;
+    if (sys >= 33) {
+      aut = Math.round(((fu + rs + tl) / 9) * 100);
+      // Cap automation at systemization level if systemization is low
+      aut = Math.min(aut, sys + 15);
+    }
+
+    // Agentization only scores if automation >= 30
+    let age = 0;
+    if (aut >= 30) {
+      const hoursScore = Math.max(0, 3 - Math.floor((A['hours'] || 10) / 10));
+      age = Math.round(((hoursScore + tl) / 6) * 100);
+      age = Math.min(age, aut + 10);
+    }
+
+    const overall = Math.round((sys * 0.45) + (aut * 0.35) + (age * 0.20));
+    return { sys, aut, age, overall };
+  }
+
+  function calcCosts() {
+    const rev = parseInt(A['revenue'] || 1500000);
+    const hrs = A['hours'] || 0;
+    const fu = A['followup'] || 0;
+
+    const hourlyRate = Math.round(rev / 160);
+    const weeklyTimeLoss = hrs * hourlyRate;
+    const annualTimeLoss = weeklyTimeLoss * 52;
+
+    const leakPct = [0.35, 0.22, 0.10, 0.03][fu] || 0.35;
+    const annualRevLeak = Math.round(rev * 12 * leakPct);
+    const total = annualTimeLoss + annualRevLeak;
+
+    return { rev, hourlyRate, weeklyTimeLoss, annualTimeLoss, annualRevLeak, total };
+  }
+
+  function fmtN(n) {
+    return '\u20A6' + Math.round(n).toLocaleString('en-NG');
+  }
+
+  async function generate() {
+    A['pain'] = document.getElementById('q-pain').value.trim();
+    A['hours'] = parseInt(document.getElementById('q-hours').value);
+
+    showStep('loading');
+
+    const steps = ['ls0','ls1','ls2','ls3'];
+    steps.forEach((id, i) => {
+      setTimeout(() => {
+        document.getElementById(id).classList.add('on');
+        if (i > 0) document.getElementById(steps[i-1]).classList.remove('on');
+        document.getElementById(steps[i-1] || id).classList.add('done');
+      }, i * 900);
+    });
+
+    const scores = calcScores();
+    const costs = calcCosts();
+
+    const onboardLabels = ['Ad hoc — WhatsApp and calls, no process','A rough manual checklist','Documented but manually triggered','Mostly automated — contracts and emails send themselves'];
+    const offlineLabels = ['Everything stops — the founder is the system','Quality drops noticeably without the founder','Slows down but nothing critical breaks','Business runs independently for days'];
+    const toolLabels = ['WhatsApp, DMs, and phone calls — no central record','Google Sheets or Excel — maintained manually','A project management tool (Notion, Trello, Asana)','Integrated CRM with automations'];
+    const followupLabels = ['No consistent follow-up — ad hoc at best','Reminders exist but messages sent manually','Some automated sequences','Fully automated — every lead touched on schedule'];
+    const sopLabels = ['Nothing written — in people\'s heads','Scattered outdated notes','Key processes documented and mostly followed','Most operations fully documented and current'];
+    const responseLabels = ['Hours to days','Usually same day','Within an hour most of the time','Within minutes — automated first response'];
+
+    const prompt = `You are a senior operations consultant at Systome, a Nigerian operational infrastructure company that helps SMEs with systemization, automation, and AI agentization. A business owner just completed the SystemScore audit.
+
+BUSINESS:
+Name: ${A['name']}
+Industry: ${A['industry']}
+Team size: ${A['size']}
+Monthly revenue: ${fmtN(parseInt(A['revenue']))}
+
+SCORES:
+Systemization: ${scores.sys}/100
+Automation: ${scores.aut}/100
+Agentization: ${scores.age}/100
+Overall SystemScore: ${scores.overall}/100
+
+NOTE ON SCORING LOGIC: Automation score is 0 if Systemization is below 33. Agentization is 0 if Automation is below 30. This reflects the correct order of operations maturity.
+
+ANSWERS:
+Client onboarding: ${onboardLabels[A['onboard']||0]}
+Hours/week on repetitive tasks: ${A['hours']}
+Business without founder: ${offlineLabels[A['offline']||0]}
+Task tracking: ${toolLabels[A['tools']||0]}
+Lead follow-up: ${followupLabels[A['followup']||0]}
+SOPs: ${sopLabels[A['sop']||0]}
+Enquiry response speed: ${responseLabels[A['response']||0]}
+Main operational frustration: "${A['pain'] || 'Not specified'}"
+
+CALCULATED COSTS:
+Weekly time cost: ${fmtN(costs.weeklyTimeLoss)}
+Annual time cost: ${fmtN(costs.annualTimeLoss)}
+Annual revenue leak from poor follow-up: ${fmtN(costs.annualRevLeak)}
+Total annual cost of operational gaps: ${fmtN(costs.total)}
+
+TONE INSTRUCTIONS:
+Write like a sharp, no-nonsense Nigerian business advisor who has seen it all. Not academic. Not generic AI. Use conversational, direct language. Reference the industry and business specifics. Avoid em-dashes, bullet lists, and formal report language. Write as if you're talking across a table.
+
+WRITE THESE FOUR SECTIONS:
+
+1. DIAGNOSIS: 2-3 sentences. What is the real core problem for this specific business in this industry. Be blunt. Use the business name once.
+
+2. TOP 3 LEAKS: Three specific operational leaks costing this business money. Each needs: a short title (4-6 words), a 1-sentence explanation tied to their industry and answers, and a realistic monthly cost estimate in naira (calculate from the numbers above, be specific).
+
+3. THREE RECOMMENDATIONS (ranked top to bottom): What Systome would actually do for this business. First = most urgent given their profile. Each needs: a service title, a 1-sentence description of what we'd build for them, the estimated monthly value recovered in naira, and 2-3 short tags (e.g. "Quick win", "Month 1", "Automation", "System design"). Mark the first one as the top pick.
+
+4. 90 DAYS: If this business engages Systome today, what does life look like in 90 days? 2-3 sentences. Make it specific, real, and slightly exciting — not hype, just clarity on what changes.
+
+Return ONLY valid JSON, no markdown, no backticks, no preamble:
+{
+  "diagnosis": "string",
+  "leaks": [
+    {"title": "string", "description": "string", "monthly_cost": "string"}
+  ],
+  "recommendations": [
+    {"title": "string", "description": "string", "monthly_value": "string", "is_top": true, "tags": ["string","string"]}
+  ],
+  "ninety_days": "string"
+}`;
+
+    let aiData = null;
+    try {
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1000,
+          messages: [{ role: 'user', content: prompt }]
+        })
+      });
+      const d = await res.json();
+      const raw = d.content.map(c => c.text || '').join('').replace(/```json|```/g,'').trim();
+      aiData = JSON.parse(raw);
+    } catch(e) {
+      console.error('AI error', e);
+    }
+
+    renderReport(scores, costs, aiData);
+  }
+
+  function renderReport(scores, costs, ai) {
+    const overall = scores.overall;
+    const label = overall >= 70 ? 'Operationally sound' : overall >= 45 ? 'Needs attention' : 'High risk';
+    const pillStyle = overall >= 70
+      ? 'background:var(--green-val-bg);color:var(--green-val);'
+      : overall >= 45
+      ? 'background:#FFF8EC;color:#7A5000;'
+      : 'background:var(--red-cost-bg);color:var(--red-cost);';
+
+    const leaksHtml = ai ? ai.leaks.map((l, i) => `
+      <div class="leak-card">
+        <div class="leak-num">Leak ${i+1}</div>
+        <div class="leak-title">${l.title}</div>
+        <div class="leak-desc">${l.description}</div>
+        <span class="leak-cost">Est. ${l.monthly_cost} / month</span>
+      </div>
+    `).join('') : '';
+
+    const recsHtml = ai ? ai.recommendations.map((r) => `
+      <div class="rec-card ${r.is_top ? 'top' : ''}">
+        ${r.is_top ? `<div class="rec-top-banner"><span class="rec-top-label">Top recommendation</span><span class="rec-top-why">Start here</span></div>` : ''}
+        <div class="rec-body">
+          <div class="rec-header">
+            <div class="rec-title">${r.title}</div>
+            <div class="rec-value">${r.monthly_value}</div>
+          </div>
+          <div class="rec-desc">${r.description}</div>
+          <div class="rec-tags">${(r.tags||[]).map(t => `<span class="rec-tag">${t}</span>`).join('')}</div>
+        </div>
+      </div>
+    `).join('') : '';
+
+    const ninetyHtml = ai ? `
+      <div class="ninety-box">
+        <div class="ninety-eyebrow">If you start today</div>
+        <div class="ninety-title">Your business in 90 days</div>
+        <div class="ninety-text">${ai.ninety_days}</div>
+      </div>
+    ` : '';
+
+    const automationNote = scores.aut === 0
+      ? `<div style="font-size:12px;color:var(--ink-4);font-weight:300;margin-top:6px;font-style:italic;">Automation and agentization scores unlock once systemization foundation is in place.</div>`
+      : '';
+
+    const html = `
+      <div class="report-score-block">
+        <div class="report-for">SystemScore Report &mdash; ${A['name']}</div>
+        <div class="score-main">
+          <div class="score-big">${overall}</div>
+          <div class="score-right">
+            <div><span class="score-label-pill" style="${pillStyle}">${label}</span></div>
+            <div class="score-industry">${A['industry']} &middot; ${A['size']} people</div>
+          </div>
+        </div>
+        ${ai ? `<div class="score-tagline">"${ai.diagnosis}"</div>` : ''}
+      </div>
+
+      <div class="section-eyebrow">What this is costing you</div>
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-val">${fmtN(costs.weeklyTimeLoss)}</div>
+          <div class="metric-lbl">Lost per week to manual work</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">${fmtN(costs.annualRevLeak)}</div>
+          <div class="metric-lbl">Revenue leaking annually from poor follow-up</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">${fmtN(costs.total)}</div>
+          <div class="metric-lbl">Total annual cost of your operational gaps</div>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <div class="section-eyebrow">Score breakdown</div>
+      <div class="layers">
+        <div class="layer-row">
+          <div class="layer-name">Systemization<div class="layer-sub">Processes & structure</div></div>
+          <div class="layer-track"><div class="layer-fill" style="width:${scores.sys}%"></div></div>
+          <div class="layer-score">${scores.sys}</div>
+        </div>
+        <div class="layer-row">
+          <div class="layer-name">Automation<div class="layer-sub">Tools & workflows</div></div>
+          <div class="layer-track"><div class="layer-fill" style="width:${scores.aut}%"></div></div>
+          ${scores.aut > 0 ? `<div class="layer-score">${scores.aut}</div>` : `<div class="layer-na">N/A</div>`}
+        </div>
+        <div class="layer-row">
+          <div class="layer-name">Agentization<div class="layer-sub">AI & agents</div></div>
+          <div class="layer-track"><div class="layer-fill" style="width:${scores.age}%"></div></div>
+          ${scores.age > 0 ? `<div class="layer-score">${scores.age}</div>` : `<div class="layer-na">N/A</div>`}
+        </div>
+      </div>
+      ${automationNote}
+
+      <div class="section-divider"></div>
+
+      ${leaksHtml ? `<div class="section-eyebrow">Your top 3 operational leaks</div><div class="leaks">${leaksHtml}</div><div class="section-divider"></div>` : ''}
+
+      ${recsHtml ? `<div class="section-eyebrow">Systome recommendations for ${A['name']}</div><div class="recs">${recsHtml}</div><div class="section-divider"></div>` : ''}
+
+      ${ninetyHtml}
+
+      <div class="cta-block">
+        <div class="cta-label">Next step</div>
+        <div class="cta-title">Let's walk through this together</div>
+        <div class="cta-sub">Book a free 30-minute Operations Call. We'll review your report, identify your biggest quick win, and show you what a fixed version of your operation looks like.</div>
+        <a class="cta-btn" href="https://bit.ly/systome" target="_blank">Book your free call &rarr;</a>
+        <div class="cta-note">No sales pitch. No obligation. Just clarity.</div>
+      </div>
+    `;
+
+    document.getElementById('report-mount').innerHTML = html;
+    showStep('report');
+  }
+
+  updateHours();
+</script>
+</body>
+</html>
